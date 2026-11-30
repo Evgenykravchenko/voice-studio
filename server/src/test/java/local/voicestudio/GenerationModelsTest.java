@@ -24,6 +24,7 @@ class GenerationModelsTest {
             cat <<'JSON'
             {"models":[
             {"id":"fish-s2-pro","task":"synthesis","ready":true,"active":true,"synthesisMode":"clone"},
+            {"id":"fish-s2-pro-q4-gguf","task":"synthesis","ready":true,"synthesisMode":"clone","languageMode":"text","markup":"fish","supportsSeed":false,"features":["emotion"]},
             {"id":"piper-test","task":"synthesis","ready":true,"synthesisMode":"preset","presetVoices":["speaker"]},
             {"id":"design-test","task":"synthesis","ready":true,"synthesisMode":"design"},
             {"id":"dual-test","task":"synthesis","ready":true,"synthesisMode":"clone","synthesisModes":["clone","design"]},
@@ -74,4 +75,16 @@ class GenerationModelsTest {
             assertThrows(ResponseStatusException.class,()->catalog.prepare(new GenerationRequest("scene","Scene","Text",null,"calm","en",42L,"fish-s2-pro",null,description,null,null,null,"design")));
         } finally {catalog.stop();}
     }
+    @Test void ggufKeepsFishMarkupAndProfileButDoesNotPromiseSeedControl() throws Exception {
+        var catalog=catalog();
+        try {
+            var prepared=catalog.prepare(new GenerationRequest("scene","Scene","[whisper] Тихая фраза. [pause:0.5] Ещё одна.","local-voice","whisper","ru",42L,"fish-s2-pro-q4-gguf",null,null));
+            assertEquals("fish-s2-pro-q4-gguf",prepared.modelId());
+            assertEquals("local-voice",prepared.voiceId());
+            assertEquals("whisper",prepared.emotion());
+            assertEquals("auto",prepared.language());
+            assertNull(prepared.seed());
+        } finally {catalog.stop();}
+    }
+
 }

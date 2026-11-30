@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 SPECS = {
+    's2-cpp': 'from voice_cloner.s2_gguf import probe; probe()',
     'mlx-audio': 'import mlx_audio.tts.utils, mlx_whisper, soundfile',
     'piper': "import os; from pathlib import Path; import piper; data=os.path.relpath(Path(piper.__file__).resolve().parent/'espeak-ng-data'); os.environ['ESPEAK_DATA_PATH']=data; from piper import PiperVoice; from piper.phonemize_espeak import EspeakPhonemizer; assert EspeakPhonemizer(data).phonemize('ru', 'Проверка.')",
     'mlx-audio-extended': 'import mlx_audio.tts.utils, mlx_audio.stt.utils, mlx_whisper, misaki.en, librosa',
@@ -61,6 +62,7 @@ def signature(runtime, root):
     value=(root/'engines'/(runtime+'.lock')).read_bytes()
     source=recipes(root).get(runtime)
     if source:value+=json.dumps(source,sort_keys=True).encode()
+    if runtime=='s2-cpp':value+=(root/'src/voice_cloner/s2_gguf.py').read_bytes()
     return hashlib.sha256(value).hexdigest()
 
 
@@ -74,6 +76,15 @@ def module_paths(runtime, root):
 def prepare_source(runtime, root):
     source=recipes(root).get(runtime)
     if not source:return
+    _prepare_archive(runtime, source, root)
+    for dependency in source.get('dependencies', []):
+        _prepare_archive(dependency['name'], dependency, root)
+        import shutil
+        target=root/'.runtime/sources'/source['directory']/dependency['destination']
+        shutil.copytree(root/'.runtime/sources'/dependency['directory'],target,dirs_exist_ok=True)
+
+
+def _prepare_archive(runtime, source, root):
     import urllib.request,urllib.error,tarfile,time
     archive=root/'.runtime/cache/sources'/(runtime+'.tar.gz')
     target=root/'.runtime/sources'/source['directory']
@@ -114,7 +125,11 @@ def ready(runtime, root):
     try:
         source=recipes(root).get(runtime)
         source_present=not source or (root/'.runtime/sources'/source['directory']).is_dir()
-        return source_present and interpreter_local(runtime,root) and json.loads(marker.read_text())['lock'] == signature(runtime, root)
+        native_present=True
+        if runtime=='s2-cpp':
+            from .s2_gguf import library_path
+            native_present=library_path(root).is_file()
+        return source_present and native_present and interpreter_local(runtime,root) and json.loads(marker.read_text())['lock'] == signature(runtime, root)
     except (OSError, ValueError, KeyError):
         return False
 
@@ -162,6 +177,9 @@ def install(runtime, root):
                    env=env, cwd=root, check=True, stdout=sys.stderr, stderr=sys.stderr, timeout=3600)
     if runtime == 'cosyvoice':
         subprocess.run([str(uv),'pip','sync','--python',str(python_for(runtime,root)),'--require-hashes','--reinstall-package','mlx-audio-plus',str(root/'engines/cosyvoice.lock')],env=env,cwd=root,check=True,stdout=sys.stderr,stderr=sys.stderr,timeout=3600)
+    if runtime == 's2-cpp':
+        from .s2_gguf import build
+        build(root, env)
     subprocess.run([str(python_for(runtime, root)), '-c', SPECS[runtime]], env=env, cwd=root,
                    check=True, stdout=sys.stderr, stderr=sys.stderr, timeout=PROBE_TIMEOUT)
     temporary = marker.with_suffix('.tmp')

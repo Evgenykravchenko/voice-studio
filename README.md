@@ -2,7 +2,7 @@
 
 **Local text-to-speech, voice cloning and audio enhancement for your Mac.**
 
-[![Version: 0.1.1](https://img.shields.io/badge/version-0.1.1-e8ad43)](docs/status.md)
+[![Version: 0.2.0](https://img.shields.io/badge/version-0.2.0-e8ad43)](docs/status.md)
 [![Platform: macOS 14+ Apple Silicon](https://img.shields.io/badge/macOS_14%2B-Apple_Silicon-30363d)](docs/setup.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-30363d)](LICENSE)
 [![CI](https://github.com/Evgenykravchenko/voice-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Evgenykravchenko/voice-studio/actions/workflows/ci.yml)
@@ -16,14 +16,14 @@
 Voice Studio is an open-source local text-to-speech (TTS) application.
 Create narration for lessons, videos and podcasts in a browser-based studio.
 Generate takes, assemble scenes and improve recordings on your own computer.
-Choose from 45 downloadable models for speech and audio tasks; install only
+Choose from 46 downloadable models for speech and audio tasks; install only
 what you need. Inference runs locally after setup and model downloads.
 
 The interface is available in English and Russian, with light and dark themes.
 Java and Python run the local backend; the launcher sets up the required tools.
 
 > [!NOTE]
-> **Version 0.1.1 for macOS 14+ on Apple Silicon.** Windows and Linux support is planned.
+> **Version 0.2.0 for macOS 14+ on Apple Silicon.** Windows and Linux support is planned.
 > Speech quality, supported languages and memory requirements vary by model.
 
 ## What you can do
@@ -34,7 +34,7 @@ Java and Python run the local backend; the launcher sets up the required tools.
 | Create voices | Upload a sample, review its transcript and save a reusable profile. |
 | Assemble audio | Reorder scenes, select takes, trim edges, add pauses and export. |
 | Improve recordings | Upload a file or record with a microphone; compare before and after. |
-| Manage models | Browse 45 entries; filter, download, cancel and resume installations. |
+| Manage models | Browse 46 entries; filter, download, cancel and resume installations. |
 | Keep your work | Projects, takes, voice profiles and processing history stay on disk. |
 
 Speech models include **Fish S2 Pro, Qwen3-TTS, Chatterbox, CosyVoice 3, VoxCPM2,

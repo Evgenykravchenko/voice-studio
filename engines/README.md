@@ -31,6 +31,13 @@ Runtime groups (all dependencies and Python versions are isolated):
 - `parler`: separate older Transformers ABI; `moss`: Transformers 5 for MOSS VoiceGenerator.
 - `faster-whisper`: CTranslate2 CPU INT8 ASR.
 - `piper`: compact ONNX preset voices with bundled espeak-ng.
+- `s2-cpp`: Fish S2 Pro Q4_K_M through a pinned native Metal shared library.
+  CMake and NumPy use a private Python environment; both s2.cpp and its GGML
+  submodule use hashed source archives. Command Line Tools compile the library;
+  embedded Metal source needs no separate offline Metal compiler. Only the shared
+  library is used; the upstream HTTP server is never started. The codec uses CPU,
+  reference codes are reused across text chunks, and the process exits after each
+  job. Native diagnostics go to stderr, separate from the JSON protocol.
 
 Legacy runtimes use their own Python 3.11 under `.runtime/python`; the main Python 3.13
 and existing CLI environment stay unchanged. `sources.json` pins tarball revisions and
@@ -44,6 +51,9 @@ successful import probe are not an end-to-end quality certificate for every weig
 
 Model/voice licenses are separate from runtime licenses and appear in each catalog card.
 Piper has no cloning, emotion instruction or reproducible-seed control in this integration.
+The pinned s2.cpp API has no seed setter; GGUF does not advertise seed control.
+Its research license is separate from the application license. This experimental
+adapter does not establish M1 8 GB compatibility or parity with the MLX INT8 output.
 Qwen Base uses the reference recording and transcript; its emotion instruction is unsupported.
 Qwen CustomVoice and VoiceDesign use an instruction rather than Fish's bracketed tags.
 Language support and voice similarity vary by model; do not promise identical quality.

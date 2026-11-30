@@ -4,7 +4,7 @@
 
 ## Choose by task
 
-The catalog contains **45 entries**, including **33 synthesis variants**. A
+The catalog contains **46 entries**, including **34 synthesis variants**. A
 model is the downloadable system that performs a task. A voice profile is your
 small reference recording and transcript; it is not another set of model weights.
 
@@ -65,6 +65,23 @@ not select or translate the spoken language.
 A saved seed helps compare generations; it does not guarantee identical audio
 across models, library versions or execution paths.
 
+## Fish S2 Pro Q4 GGUF
+
+Choose **Fish S2 Pro Q4 GGUF** in Models and click Download. Installation includes
+the pinned Q4_K_M weights, tokenizer and a project-local s2.cpp/Metal build. The
+first installation also prepares CMake locally. Apple Command Line Tools are
+required; the full Xcode application is not required.
+
+After installation, select the model in Speech and use an existing voice profile.
+Fish emotion tags and `[pause:0.5]` work through the same editor. The original
+MLX INT8 model remains available as a separate choice. The GGUF adapter loads the
+model once per job and releases it when the job finishes or is cancelled.
+
+The download is 3.58 GB; this is not a RAM estimate. The upstream engine is
+experimental and M1 8 GB operation has not been certified. This adapter uses Metal
+for the transformer and CPU for the codec. Sampling temperature is fixed at 0.8;
+seed control is unavailable in the pinned native API, so the interface hides it.
+
 ## Memory and storage
 
 Download size is **not RAM usage**. The card includes required artifacts; separate
@@ -79,7 +96,7 @@ runtime packages, caches and extracted dictionaries need additional space.
 | Fish S2 Pro | 6.73 GB | 6.12-9.56 GiB |
 
 Only the current task loads its model; jobs are serialized. You do not need all
-45 models on disk. The published measurements used a 36 GiB Apple Silicon Mac;
+46 models on disk. The published measurements used a 36 GiB Apple Silicon Mac;
 8 GB machines were not separately certified. RSS is an observed process peak,
 not a minimum RAM requirement; macOS, Java, the browser and full GPU memory are
 not included. See the [complete measurements](model-resources.md).

@@ -70,6 +70,51 @@
     "supportsSeed": true
   },
   {
+    "id": "fish-s2-pro-q4-gguf",
+    "name": "Fish S2 Pro Q4 GGUF",
+    "repo": "rodrigomt/s2-pro-gguf",
+    "revision": "a7320690b5585b03b20ed6484b55926f3015f48d",
+    "files": [
+      {
+        "path": "s2-pro-q4_k_m.gguf",
+        "size": 3566165088,
+        "sha256": "83963e1b7cec980b41eb2163d617e2b6241bfd1564dd880e5b43fc4834807bd9"
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 12217872,
+        "sha256": "f24e08099d45a8adf3f52f5f0b03276e433bb9d689bb15fcbcc48ce58744588b"
+      }
+    ],
+    "sizeBytes": 3578382960,
+    "task": "synthesis",
+    "format": "GGUF Q4_K_M / Metal",
+    "description": {
+      "ru": "Клонирование и теги эмоций Fish. Более компактные веса; экспериментальный движок, работа на 8 ГБ не гарантирована.",
+      "en": "Voice cloning and Fish emotion tags. Smaller weights; experimental engine, operation on 8 GB is not guaranteed."
+    },
+    "license": "Fish Audio Research License",
+    "languages": [
+      "ru",
+      "en"
+    ],
+    "features": [
+      "cloning",
+      "emotion"
+    ],
+    "integration": "ready",
+    "runtime": "s2-cpp",
+    "adapter": "fish-gguf",
+    "downloadable": true,
+    "gated": false,
+    "sourceUrl": "https://huggingface.co/rodrigomt/s2-pro-gguf",
+    "synthesisMode": "clone",
+    "languageMode": "text",
+    "markup": "fish",
+    "defaultTemperature": 0.8,
+    "supportsSeed": false
+  },
+  {
     "id": "qwen3-base-1-7b",
     "name": "Qwen3-TTS 1.7B Base",
     "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit",

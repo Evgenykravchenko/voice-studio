@@ -2,6 +2,19 @@
 
 **English** · [Русский](CHANGELOG.ru.md) · [Home](README.md)
 
+## 0.2.0 - 2026-11-30
+
+- Add Fish S2 Pro Q4 GGUF: install it in Models, select it for a scene and generate with an existing voice profile.
+- Build its pinned s2.cpp runtime locally with Metal acceleration, verified source archives and project-local dependencies. Apple Command Line Tools are required; full Xcode is not required.
+- Reuse Fish emotion tags and pauses. The native backend has no seed control, so repeatable seed settings are hidden for this model.
+- Find models by their full identifier or several search words, such as `fish q4`.
+
+Verified on an Apple Silicon Mac with 36 GiB memory: native Russian synthesis, emotion markup, UI generation, playback and persistence. Short native tests peaked at 4.8-4.9 GiB process memory; this excludes the OS and other apps. M1 with 8 GB is not certified. Model files occupy about 3.58 GB. Existing Fish MLX remains available.
+
+Validation: 129 Python, 47 Java and 78 frontend tests, production frontend build, repository and site checks. Seven new CodeQL signals were statically traced to operator-controlled installation paths and fixed build arguments, then individually marked as false positives; scanning remains enabled.
+
+Update following the [storage guide](docs/storage.md). Keep projects, profiles and downloaded models. The source archive contains no weights or personal audio.
+
 ## 0.1.1 - 2026-11-07
 
 - Fix first-time setup failing with `spawnSync pnpm ENOENT` when no global pnpm is installed ([#6](https://github.com/Evgenykravchenko/voice-studio/issues/6)).

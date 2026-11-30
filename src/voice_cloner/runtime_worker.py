@@ -2,6 +2,7 @@
 from __future__ import annotations
 import contextlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -67,8 +68,10 @@ def generate(job):
     from .synthesis import load
     from .local_resources import local_resources
     chunks = []
-    with local_resources(model):
+    with local_resources(model), contextlib.ExitStack() as resources:
         rate, synthesize = load(model,job,reference,profile)
+        close=getattr(synthesize,'close',None)
+        if close is not None:resources.callback(close)
         for number,(speech,pause) in enumerate(parts,1):
             emit('progress', id=job['id'], stage='generating', part=number, total=len(parts))
             if speech:
@@ -111,7 +114,14 @@ def save_audio(job,audio,rate):
 
 
 def main():
+    global PROTOCOL
     job = json.loads(sys.stdin.readline())
+    selected=model_for(job.get('modelId'))
+    if selected and selected.get('adapter')=='fish-gguf':
+        # Native cout/printf bypass redirect_stdout. Keep JSON on a separate
+        # descriptor before directing all native diagnostics to stderr.
+        PROTOCOL=os.fdopen(os.dup(sys.stdout.fileno()),'w',buffering=1)
+        os.dup2(sys.stderr.fileno(),sys.stdout.fileno())
     try:
         with contextlib.redirect_stdout(sys.stderr):
             if job.get('type') == 'transcribe':

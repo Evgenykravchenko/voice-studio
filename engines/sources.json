@@ -4,5 +4,22 @@
     "url": "https://codeload.github.com/solar2ain/mlx-indextts/tar.gz/1026564f418e633e885df349e42ccf31a0ea9884",
     "sha256": "9b8b6669fc8a4e210ca10e1bf9c4acd8fab085196cff2144630aeb8f29d12083",
     "directory": "mlx-indextts-1026564f418e633e885df349e42ccf31a0ea9884"
+  },
+  "s2-cpp": {
+    "revision": "2c33261938da1a41d713768b1b391b4d368d7d2c",
+    "url": "https://codeload.github.com/rodrigomatta/s2.cpp/tar.gz/2c33261938da1a41d713768b1b391b4d368d7d2c",
+    "sha256": "ba6a9a2878acedf8534a3de82b05bcd8c266e3ca47a03ac40615e86b2c39cccf",
+    "directory": "s2.cpp-2c33261938da1a41d713768b1b391b4d368d7d2c",
+    "dependencies": [
+      {
+        "name": "s2-ggml",
+        "revision": "57ea0bc119d722d74594196cc5b494a34dd87be4",
+        "url": "https://codeload.github.com/ggml-org/ggml/tar.gz/57ea0bc119d722d74594196cc5b494a34dd87be4",
+        "sha256": "5dc8d09e80a582c1976199909ff2478389caddc6b92d5b8eb10627c955c31852",
+        "directory": "ggml-57ea0bc119d722d74594196cc5b494a34dd87be4",
+        "destination": "ggml"
+      }
+    ],
+    "buildVersion": 1
   }
 }
