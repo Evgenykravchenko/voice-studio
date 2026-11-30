@@ -28,7 +28,7 @@ import {arrangement} from './assembly-utils';
 import {resolveSceneSelection} from './scene-selection';
 import {sparkDescription,sparkLevels,sparkVoice,type SparkLevel} from './voice-design';
 import {insertSpeechTag,insertSpeechPause,type SpeechEdit} from './speech-markup';
-import {deliveryEmotions,effectiveDelivery,deliveryLabel} from './delivery';
+import {deliveryEmotions,effectiveDelivery,deliveryLabel,supportsSeed} from './delivery';
 
 const tags: Record<Emotion, string> = { calm: '[calm]', excited: '[excited]', whisper: '[whisper]', laughing: '[laughing]', angry: '[angry]' };
 const time = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
@@ -48,7 +48,7 @@ export function App() {
   const installedSynthesis = modelCatalog.catalog?.models.filter(model => model.task === 'synthesis' && model.ready) ?? [];
   const synthesisReady = !!synthesisModel;
   const synthesisLoading=!modelCatalog.catalog && !modelCatalog.error;
-  const fishModel = synthesisModel?.id === 'fish-s2-pro';
+  const fishModel = synthesisModel?.markup === 'fish';
   const textLanguage = fishModel || synthesisModel?.languageMode==='text';
   const compactEmotion = synthesisModel?.id==='voxcpm2';
   const availableEmotions = deliveryEmotions(synthesisModel?.id);
@@ -141,7 +141,7 @@ export function App() {
   },[projects.id]);
   const generate = async () => {
     if (!scene?.text.trim()) { setNotice('emptyText'); return; }
-    const seed = scene.seed.trim() ? Number(scene.seed) : null;
+    const seed = synthesisModel?.supportsSeed === false ? null : scene.seed.trim() ? Number(scene.seed) : null;
     if (seed != null && (!Number.isInteger(seed) || seed < 0 || seed > 4294967295)) { setGenerationError(t('invalidSeed')); return; }
     if (scene.text.length > 3000) { setGenerationError(t('tooLong')); return; }
     setSubmitting(true); setGenerationError(null); setNotice(null);
@@ -302,7 +302,7 @@ export function App() {
             <div className="takes">
               {recording?<div className={`take-row ${recording ? 'take-selected' : ''}`}><button className="take-play" disabled={!recording} aria-label={`${playing && playingIndex === sceneAudioIndex ? t('pausePlayback') : t('play')} ${t('selectedTake')}`} onClick={() => sceneAudioIndex != null && void playRecording(sceneAudioIndex)}>{sceneAudioIndex != null ? playIcon(sceneAudioIndex) : <Play size={18} weight="fill" />}</button><span>{recording?.generated ? t('selectedTake') : t('sampleAudio')}</span>{recording && <SeekWave peaks={recording.peaks} progress={recordingProgress(sceneAudioIndex)} duration={recording.duration} label={`${t('seek')} — ${t('selectedTake')}`} onSeek={seconds => sceneAudioIndex != null && seekRecording(sceneAudioIndex, seconds)} />}<small>{recording ? time(recording.duration) : t(backend.connecting && scene.selectedTakeId ? 'loadingAudio' : 'noAudio')}</small></div>:<p className="empty-take" role="status">{t(backend.connecting && scene.selectedTakeId?'loadingAudio':'noAudio')}</p>}
               {sceneTakes.length > 0 && <div className="take-picker">{sceneTakes.map((r,i) => <button key={r.id} aria-pressed={sceneAudioIndex === r.index} onClick={() => updateScene({ selectedTakeId: r.generated?r.id:undefined })}>{r.generated?`${t('take')} ${i+1}`:locale==='ru'?'Исходная запись':'Original recording'} <small>{time(r.duration)}</small></button>)}</div>}
-              {recording?.generated && <details className="take-source"><summary>{t('takeText')}</summary><p>{recording.sourceText}</p><small>{t('model')}: {modelCatalog.catalog?.models.find(model => model.id === recording.modelId)?.name ?? 'Fish S2 Pro'} / {t('sceneVoice')}: {recordingVoiceName(recording)}{!recording.modelId?.startsWith('piper-') && <> / {t('delivery')}: {t(deliveryLabel(recording.modelId,recording.emotion ?? 'calm'))}{recording.temperature!=null && <> / {t('temperature')}: {recording.temperature}</>} / Seed: {recording.seed}</>}</small></details>}
+              {recording?.generated && <details className="take-source"><summary>{t('takeText')}</summary><p>{recording.sourceText}</p><small>{t('model')}: {modelCatalog.catalog?.models.find(model => model.id === recording.modelId)?.name ?? 'Fish S2 Pro'} / {t('sceneVoice')}: {recordingVoiceName(recording)}{!recording.modelId?.startsWith('piper-') && <> / {t('delivery')}: {t(deliveryLabel(recording.modelId,recording.emotion ?? 'calm'))}{recording.temperature!=null && <> / {t('temperature')}: {recording.temperature}</>}{supportsSeed(recording.modelId) && <> / Seed: {recording.seed}</>}</>}</small></details>}
               
             </div>
           </> : <div className="empty-editor"><Waveform size={40} /><h2>{t('emptyScenes')}</h2><button className="primary" onClick={addScene}><Plus size={20} />{t('addScene')}</button></div>}

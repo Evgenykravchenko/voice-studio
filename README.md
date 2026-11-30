@@ -16,7 +16,7 @@
 Voice Studio is an open-source local text-to-speech (TTS) application.
 Create narration for lessons, videos and podcasts in a browser-based studio.
 Generate takes, assemble scenes and improve recordings on your own computer.
-Choose from 45 downloadable models for speech and audio tasks; install only
+Choose from 46 downloadable models for speech and audio tasks; install only
 what you need. Inference runs locally after setup and model downloads.
 
 The interface is available in English and Russian, with light and dark themes.
@@ -34,7 +34,7 @@ Java and Python run the local backend; the launcher sets up the required tools.
 | Create voices | Upload a sample, review its transcript and save a reusable profile. |
 | Assemble audio | Reorder scenes, select takes, trim edges, add pauses and export. |
 | Improve recordings | Upload a file or record with a microphone; compare before and after. |
-| Manage models | Browse 45 entries; filter, download, cancel and resume installations. |
+| Manage models | Browse 46 entries; filter, download, cancel and resume installations. |
 | Keep your work | Projects, takes, voice profiles and processing history stay on disk. |
 
 Speech models include **Fish S2 Pro, Qwen3-TTS, Chatterbox, CosyVoice 3, VoxCPM2,

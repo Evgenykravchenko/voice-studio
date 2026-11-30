@@ -8,7 +8,7 @@ from .models import snapshot, file_path
 @contextmanager
 def local_resources(model):
     # Piper loads pinned ONNX/JSON files directly and has no Hugging Face dependency.
-    if model.get("adapter") == "piper":
+    if model.get("adapter") in {"piper", "fish-gguf"}:
         yield
         return
     import huggingface_hub as hub

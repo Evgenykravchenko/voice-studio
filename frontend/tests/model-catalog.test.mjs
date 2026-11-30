@@ -10,6 +10,13 @@ test('model filters combine name, task and installation state', () => {
   assert.equal(modelMatches({...model,installed:true,status:'installed'},'q4','all','installed'),true);
   assert.equal(modelMatches(model,'unknown','all','all'),false);
 });
+test('Fish variants can be found by catalog ID or separate name and quantization terms', () => {
+  const fish = {...model,id:'fish-s2-pro-q4-gguf',name:'Fish S2 Pro Q4 GGUF',repo:'rodrigomt/s2-pro-gguf',task:'synthesis'};
+  assert.equal(modelMatches(fish,'fish-s2-pro-q4-gguf','all','all'),true);
+  assert.equal(modelMatches(fish,' fish   q4 ','synthesis','all'),true);
+  assert.equal(modelMatches(fish,'gguf unknown','all','all'),false);
+  assert.equal(modelMatches({...fish,id:'fish-s2-pro',name:'Fish S2 Pro',format:'MLX INT8',repo:'author/mlx'},'fish q4','all','all'),false);
+});
 test('disk sizes use decimal file units and locale formatting', () => {
   assert.equal(modelBytes(6734508010,'en'),'6.73 GB');
   assert.equal(modelBytes(80474075,'ru'),'80 МБ');

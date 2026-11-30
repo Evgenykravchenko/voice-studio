@@ -32,6 +32,13 @@ Their package license metadata and notices remain in the installed distributions
 Runtime/toolchain binaries and caches are excluded from the source repository.
 The build does not combine their licenses into the application code license.
 
+Fish Q4 uses [s2.cpp](https://github.com/rodrigomatta/s2.cpp) under its
+[Fish Audio Research License](https://github.com/rodrigomatta/s2.cpp/blob/2c33261938da1a41d713768b1b391b4d368d7d2c/LICENSE.md),
+with [GGML (MIT)](https://github.com/ggml-org/ggml/blob/57ea0bc119d722d74594196cc5b494a34dd87be4/LICENSE).
+Pinned source revisions and archive hashes are recorded in `engines/sources.json`.
+Original licenses remain in the downloaded source directories. CMake's installed
+distribution retains its BSD and third-party notices. These files stay project-local.
+
 ## Model weights and language data
 
 Weights are downloaded or imported explicitly and are excluded from the source repository.
@@ -43,6 +50,7 @@ UniDic data for Kokoro, Chatterbox V3 and CosyVoice retains its bundled original
 | Catalog entry | Recorded license | Source |
 | --- | --- | --- |
 | Fish S2 Pro | Fish Audio Research License | [Model card](https://huggingface.co/appautomaton/fishaudio-s2-pro-8bit-mlx) |
+| Fish S2 Pro Q4 GGUF | Fish Audio Research License | [Model card](https://huggingface.co/rodrigomt/s2-pro-gguf) |
 | Qwen3-TTS 1.7B Base | apache-2.0 | [Model card](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit) |
 | Qwen3-TTS 0.6B Base | apache-2.0; Whisper alignment: MIT | [Model card](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-0.6B-Base-4bit) |
 | Qwen3-TTS 0.6B Base BF16 | apache-2.0 | [Model card](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16) |

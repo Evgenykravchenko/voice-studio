@@ -6,9 +6,10 @@ export function canonicalLanguage(code: string): string {
   catch { return code.toLowerCase(); }
 }
 export function modelMatches(model: CatalogModel, query: string, task: string, status: string, language = 'all', feature = 'all', integration = 'all'): boolean {
-  const text = `${model.name} ${model.format} ${model.repo} ${typeof model.description === 'object' ? Object.values(model.description).join(' ') : ''}`.toLocaleLowerCase();
+  const text = `${model.id ?? ''} ${model.name} ${model.format} ${model.repo} ${typeof model.description === 'object' ? Object.values(model.description).join(' ') : ''}`.toLocaleLowerCase();
+  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const usable = model.integration === 'ready' ? model.ready : model.installed;
-  return text.includes(query.trim().toLocaleLowerCase()) && (task === 'all' || model.task === task)
+  return terms.every(term => text.includes(term)) && (task === 'all' || model.task === task)
     && (status === 'all' || (status === 'installed' ? usable : status === 'downloads' ? ['queued', 'downloading', 'verifying', 'preparing'].includes(model.status) : !usable))
     && (language === 'all' || model.languages?.some(code => canonicalLanguage(code) === canonicalLanguage(language)))
     && (feature === 'all' || model.features?.includes(feature))

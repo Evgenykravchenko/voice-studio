@@ -14,7 +14,7 @@ from voice_cloner.worker import Engine
 
 class ConnectedModelTests(unittest.TestCase):
     def test_every_catalog_entry_has_an_implemented_runtime_and_adapter(self):
-        adapters={'fish','qwen','piper','chatterbox','chatterbox-turbo','cosyvoice','voxcpm2','omnivoice','moss','moss-design','firered','kokoro','silero','f5','index','vibevoice-speech','longcat','dots','parler','dia','spark','higgs','orpheus','openvoice','moss-sfx','enhance','xtts','gigaam','qwen-asr','parakeet','faster-whisper','whisper'}
+        adapters={'fish','fish-gguf','qwen','piper','chatterbox','chatterbox-turbo','cosyvoice','voxcpm2','omnivoice','moss','moss-design','firered','kokoro','silero','f5','index','vibevoice-speech','longcat','dots','parler','dia','spark','higgs','orpheus','openvoice','moss-sfx','enhance','xtts','gigaam','qwen-asr','parakeet','faster-whisper','whisper'}
         for entry in models.CATALOG:
             with self.subTest(model=entry['id']):
                 self.assertEqual('ready',entry['integration'])

@@ -25,6 +25,9 @@ def load(model, job, reference=None, profile=None):
     mode = synthesis_mode(model,job)
     preset = job.get('presetVoice') or (model.get('presetVoices') or [None])[0]
     language = job.get('language','auto')
+    if family == 'fish-gguf':
+        from .s2_gguf import load as load_gguf
+        return load_gguf(model, job, reference, profile)
     if family == 'piper':
         import os
         import piper

@@ -197,7 +197,7 @@ public class ModelCatalog {
             if (!language.equals("ru") && !language.equals("auto")) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Этот голос Piper поддерживает русский язык.");
             language = "ru";
         }
-        return new GenerationRequest(request.sceneId(),request.title(),request.text(),mode.equals("clone") ? request.voiceId() : null,emotionSupported ? request.emotion() : "calm",language,model.path("runtime").asString().equals("piper") ? null : request.seed(),model.path("id").asString(),preset,mode.equals("design") ? request.voiceDescription() : null,request.sourceId(),request.durationSeconds(),request.projectId(),mode);
+        return new GenerationRequest(request.sceneId(),request.title(),request.text(),mode.equals("clone") ? request.voiceId() : null,emotionSupported ? request.emotion() : "calm",language,model.path("supportsSeed").asBoolean(true) ? request.seed() : null,model.path("id").asString(),preset,mode.equals("design") ? request.voiceDescription() : null,request.sourceId(),request.durationSeconds(),request.projectId(),mode);
     }
     private static void terminate(Process process) { process.descendants().forEach(ProcessHandle::destroyForcibly); process.destroyForcibly(); }
     private void update(String id, Transfer transfer) {
