@@ -2,12 +2,13 @@
 
 **English** · [Русский](status.ru.md) · [Home](../README.md)
 
-Voice Studio **0.1.1 runs locally on macOS 14+ with Apple Silicon**. Windows, Linux,
+Voice Studio **0.2.0 runs locally on macOS 14+ with Apple Silicon**. Windows, Linux,
 Intel Macs and CUDA deployment are not currently supported by the installer.
 
 ## Verified
 
-- All 45 catalog entries completed real control tasks, including a run with independently downloaded weights and UI workflows.
+- The original 45 catalog entries completed real control tasks, including independently downloaded weights and UI workflows.
+- The 46th entry, Fish S2 Pro Q4 GGUF, passed native Russian synthesis and a real UI generation on macOS with Metal. Its short tests peaked at 4.8-4.9 GiB process memory; M1 with 8 GB is not certified.
 - Voice preparation, synthesis, conversion, effects, cleanup, saving, playback and seeking were exercised in isolated test data.
 - Project persistence, take selection, montage and export have automated and browser checks.
 - The source publication excludes personal files, environments and weights.

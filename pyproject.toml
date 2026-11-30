@@ -1,6 +1,6 @@
 [project]
 name = "fish-voice-cloner"
-version = "0.1.1"
+version = "0.2.0"
 description = "Local Fish Audio S2 Pro voice cloning on Apple Silicon"
 readme = "README.md"
 license = "MIT"
